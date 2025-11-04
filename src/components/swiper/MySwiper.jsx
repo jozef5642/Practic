@@ -2,8 +2,12 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import styles from "./MySwiper.module.css";
 import "swiper/css";
+import { useEffect, useState } from "react";
+import { Progress } from "radix-ui";
 
 export const MySwiper = () => {
+  
+
   return (
     <div className={styles.wrapper}>
       <Swiper
@@ -14,7 +18,10 @@ export const MySwiper = () => {
         loop
       >
         <SwiperSlide>
-          <h2 className={styles.slide_title_left}>ТКАНЬ ДЛЯ<br /> ОДЕЖДЫ</h2>
+          <h2 className={styles.slide_title_left}>
+            ТКАНЬ ДЛЯ
+            <br /> ОДЕЖДЫ
+          </h2>
           <img
             src="/Hero Image Left.jpg"
             alt="Ткань для одежды"
@@ -22,8 +29,10 @@ export const MySwiper = () => {
           />
         </SwiperSlide>
         <SwiperSlide>
-          <h2 className={styles.slide_title_left}>ТКАНЬ ДЛЯ<br /> ОДЕЖДЫ</h2>
-
+          <h2 className={styles.slide_title_left}>
+            ТКАНЬ ДЛЯ
+            <br /> ОДЕЖДЫ
+          </h2>
           <img
             src="/Hero Image Left.jpg"
             alt="Ткань для одежды"
@@ -31,7 +40,8 @@ export const MySwiper = () => {
           />
         </SwiperSlide>
       </Swiper>
-      
+
+
       <Swiper
         spaceBetween={50}
         slidesPerView={1}
@@ -40,7 +50,10 @@ export const MySwiper = () => {
         loop
       >
         <SwiperSlide>
-          <h2 className={styles.slide_title_right}>ТКАНЬ ДЛЯ<br /> ДОМА</h2>
+          <h2 className={styles.slide_title_right}>
+            ТКАНЬ ДЛЯ
+            <br /> ДОМА
+          </h2>
           <img
             src="/Hero Image Right.jpg"
             alt="Ткань для одежды"
@@ -48,7 +61,10 @@ export const MySwiper = () => {
           />
         </SwiperSlide>
         <SwiperSlide>
-          <h2 className={styles.slide_title_right}>ТКАНЬ ДЛЯ<br /> ДОМА</h2>
+          <h2 className={styles.slide_title_right}>
+            ТКАНЬ ДЛЯ
+            <br /> ДОМА
+          </h2>
           <img
             src="/Hero Image Right.jpg"
             alt="Ткань для одежды"
@@ -59,4 +75,3 @@ export const MySwiper = () => {
     </div>
   );
 };
-

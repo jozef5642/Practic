@@ -11,6 +11,7 @@
 SwiperSlide {
   position: relative;
 }
+
 .slide_title_left {
   position: absolute;
   top: 0;

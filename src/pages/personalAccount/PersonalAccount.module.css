@@ -2,131 +2,70 @@
     max-width: 1280px;
     margin: 0 auto;
     padding: 32px 40px 80px 0;
+}
+.tabs_root {
     display: grid;
     grid-template-columns: 1fr 3fr;
-    gap: 64px;
+
 }
 .account_navigation {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 4px;
     max-width: 227px;
 }
 .link {
-    text-decoration: none;
+    border: none;
+    text-align: left;
     color: #101010;
     font-size: 16px;
     font-weight: 500;
+    padding: 10.5px 12px;
+    border-radius: 8px;
 }
-
-.account_container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    background: #fff;
-    padding: 32px;
-    border-radius: 20px;
+.link:hover {
+    background: #E4E2DF;
 }
-.account_container h3 {
-    font-size: 38px;
-    font-weight: 600;
+.link[data-state='active'] {
+    background: #E4E2DF;
 }
 .content {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.section {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.header h5 {
-    font-size: 20px;
-    font-weight: 500;
-}
-.header button {
-    font-size: 14px;
-    font-weight: 500;
-    padding: 8px 14px;
-    background: #888;
-    border: none;
-    border-radius: 6px;
-    color: #fff;
-}
-.header button:hover {
-    background: #4d4d4d;
-    border-radius: 6px;
-}
-.photo_section {
-    display: flex;
-    gap: 20px;
-}
-.photo_section img {
-    background: #888;
-    height: 62px;
-    width: 62px;
-    border-radius: 50%;
-}
-.photo_actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.photo_actions button {
-    font-size: 16px;
-    font-weight: 400;
-    padding: 8px 14px;
-    border: 1px solid #C2C2C2;
-    border-radius: 6px;
-    align-self: self-start;
-    background: #fff;
-}
-.photo_actions p {
-    font-size: 14px;
-    font-weight: 400;
-}
-
-.name_fields {
-    display: flex;
-    gap: 16px;
-}
-.fields {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.fields label {
-    font-size: 14px;
-    font-weight: 500;
-    color: #888;
-}
-.fields input {
-    background: #F1F0EE;
-    border-radius: 8px;
-    padding: 10px;
-    border: none;
-    width: 434px;
-}
-.password_fields {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    padding-top: 10px;
 }
 
 
 
-
-
-
-
-
+@media (max-width: 768px) {
+    .wrapper {
+        padding: 32px 16px;
+    }
+    .tabs_root {
+        display: flex;
+        flex-direction: column;
+    }
+    .account_navigation {
+        flex-direction: row;
+        justify-content: flex-start;
+        max-width: none;
+        background: #E4E2DF;
+        padding: 4px;
+        border-radius: 12px;
+        gap: 0;
+    }
+    .link {
+        flex-grow: 1;
+        margin: 0;
+        padding: 10.5px 0;
+        background: none;
+        text-align: center;
+    }
+    .link:hover {
+        background: #fff;
+    }
+    .link[data-state='active'] {
+        background: #fff;
+    }
+}
 
 
 

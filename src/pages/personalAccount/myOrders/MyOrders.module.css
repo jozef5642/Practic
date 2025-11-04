@@ -1,0 +1,86 @@
+
+.account_container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.account_container h3 {
+    font-size: 38px;
+    font-weight: 600;
+}
+.content_container {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 20.5px 16px 16px;
+    min-width: 450px;
+}
+
+.order_date {
+    display: flex;
+    justify-content: space-between;
+}
+.order_date h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+.order_date p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #9B1E1C;
+    background: #9B1E1C10;
+    border-radius: 20px;
+    padding: 7px 11px;
+}
+.order {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.order h4 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #101010;
+}
+.order p {
+    font-size: 16px;
+    font-weight: 400;
+    color: #888;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
