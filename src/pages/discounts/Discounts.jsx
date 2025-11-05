@@ -4,10 +4,26 @@ import { useState } from "react";
 import { products } from "./productsData";
 
 export const Discounts = () => {
+  const itemsPerPage = 6;
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(products.length / itemsPerPage);
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentItems = products.slice(startIndex, endIndex);
+
+  const goToPage = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+  const goPrev = () => {
+    if (currentPage > 1) setCurrentPage((prev) => prev - 1);
+  };
+  const goNext = () => {
+    if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
+  };
+
   const [overlayOpen, setOverlayOpen] = useState(null);
-
   const [hoveredCard, setHoveredCard] = useState(null);
-
   const divClick = (index, e) => {
     e.stopPropagation();
     setOverlayOpen(overlayOpen === index ? null : index);
@@ -60,34 +76,53 @@ export const Discounts = () => {
     );
   };
 
-  const renderCard = () => {
-    const product = products.find((p) => p.id === 1);
-    return Array(13)
-      .fill(product)
-      .map((item, index) => (
-        <ProductCard
-          key={`${item.id}-${index}`}
-          product={item}
-          cardIndex={index}
-        />
-      ));
-  };
+  // const renderCard = () => {
+  //   const product = products.find((p) => p.id === 1);
+  //   return Array(13)
+  //     .fill(product)
+  //     .map((item, index) => (
+  //       <ProductCard
+  //         key={`${item.id}-${index}`}
+  //         product={item}
+  //         cardIndex={index}
+  //       />
+  //     ));
+  // };
 
   return (
     <div className={styles.wrapper}>
       <h3 className={styles.title}>Скидки и акции</h3>
       <div className={styles.product_container}>
-        <div className={styles.product_cards}>{renderCard()}</div>
+        <div className={styles.product_cards}>
+          {currentItems.map((item, index) => (
+            <ProductCard key={item.id} product={item} cardIndex={index + startIndex}/>
+          ))}
+        </div>
 
         <div className={styles.page_btns}>
-          <button className={styles.btn_move}>Назад</button>
-          <button className={styles.page_number}>1</button>
-          <button className={styles.page_number}>2</button>
-          <button className={styles.page_number}>3</button>
-          <button className={styles.page_number}>4</button>
-          <button className={styles.btn_move}>Вперед</button>
+          <button onClick={goPrev} className={styles.btn_move}>
+            Назад
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => (
+            <button
+              key={i}
+              onClick={() => goToPage(i + 1)}
+              className={`${styles.page_number} ${
+                currentPage === i + 1 ? styles.active_page : ""
+              }`}
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button onClick={goNext} className={styles.btn_move}>
+            Вперед
+          </button>
         </div>
       </div>
     </div>
   );
 };
+
+

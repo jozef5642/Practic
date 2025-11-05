@@ -178,7 +178,10 @@
 .page_number:hover {
     background: #E4E2DF;
 }
-
+.active_page {
+    background: #9B1E1C;
+    color: #fff;
+}
 
 
 
