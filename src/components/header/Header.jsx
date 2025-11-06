@@ -5,6 +5,8 @@ import { Modal } from "./modal/Modal";
 
 export const Header = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSearchVisible, setIsSearchVisible] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const catalogClick = () => {
     setIsModalOpen(true);
@@ -12,6 +14,10 @@ export const Header = () => {
   const closeModal = () => {
     setIsModalOpen(false);
   };
+  const toggleSearch = () => setIsSearchVisible(!isSearchVisible);
+  const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
+
+
 
   const scroll = (sectionId) => {
     const el = document.getElementById(sectionId);
@@ -114,12 +120,12 @@ export const Header = () => {
         </Link>
         <div className={styles.search}>
           <div className={styles.search_container}>
-            <input
+            {isSearchVisible && (<input
               type="text"
               placeholder="Поиск по сайту"
               className={styles.search_input}
               name="search"
-            />
+            />)}
             <img
               src="/Loupe.svg"
               alt="Иконка поиска"
@@ -132,6 +138,34 @@ export const Header = () => {
           <Link to="/">
             <img src="/Bag Icon.svg" alt="" className={styles.bag_img} />
           </Link>
+        </div>
+        <div className={styles.dropdown_menu}>
+          <button
+            className={styles.dropdown_button}
+            onClick={toggleDropdown}
+            aria-label="Меню"
+          >
+            ☰
+          </button>
+          {isDropdownOpen && (
+            <div className={styles.dropdown_content}>
+              <button className={styles.catalog_mobile} onClick={catalogClick}>
+                Каталог
+              </button>
+              <Link to="/our_works" className={styles.link}>
+                Работы из наших тканей
+              </Link>
+              <Link to="/discounts" className={styles.link}>
+                Скидки и акции
+              </Link>
+              <Link to="/about_us#about" className={styles.link}>
+                О нас
+              </Link>
+              <Link to="/about_us#contacts" className={styles.link}>
+                Контакты
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     </div>
