@@ -42,6 +42,9 @@
     flex-direction: column;
     gap: 12px;
 }
+.new_text p {
+    color: #888;
+}
 .btn {
     font-size: 14px;
     font-weight: 500;
@@ -59,7 +62,26 @@
 
 
 
-
+@media (max-width: 400px) {
+    .account_container h3 {
+        font-size: 26px;
+    }
+    .new_text h4 {
+        font-size: 17px;
+    }
+    .read_text h4 {
+        font-size: 17px;
+    }
+    .btn {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        padding: 8px 16.5px;
+    }
+    .notification {
+        position: relative;
+    }
+}
 
 
 

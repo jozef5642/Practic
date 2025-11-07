@@ -26,8 +26,7 @@
     border-radius: 20px;
     padding: 10px;
     background: #fff;
-    width: 323px;
-    min-height: 457px;
+    max-width: 323px;
 
 }
 .product_card:hover {
@@ -109,5 +108,51 @@
     color: #fff;
 }
 
+
+
+
+@media (max-width: 768px) {
+    .wrapper {
+        padding: 0 16.5px;
+    }
+    .title {
+        font-size: 32px;
+    }
+    .name_card h3 {
+        font-size: 14px;
+    }
+    .buy_btn {
+        font-size: 14px;
+    }
+    .product_cards {
+        gap: 12px;
+    }
+    .product_card {
+        max-width: 229px;
+    }
+    
+}
+
+
+@media (max-width: 400px) {
+    .wrapper {
+        padding: 0 14px;
+    }
+    .title {
+        font-size: 26px;
+    }
+    .name_card h3 {
+        font-size: 14px;
+    }
+    .buy_btn {
+        font-size: 14px;
+    }
+    .product_cards {
+        gap: 10px;
+    }
+    .product_card {
+        max-width: 181px;
+    }
+}
 
 

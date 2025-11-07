@@ -2,6 +2,7 @@ import styles from "./Discounts.module.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { products } from "./productsData";
+import { Breadcrumbs } from "../../components/breadcrumbs/Breadcrumbs";
 
 export const Discounts = () => {
   const itemsPerPage = 6;
@@ -76,21 +77,10 @@ export const Discounts = () => {
     );
   };
 
-  // const renderCard = () => {
-  //   const product = products.find((p) => p.id === 1);
-  //   return Array(13)
-  //     .fill(product)
-  //     .map((item, index) => (
-  //       <ProductCard
-  //         key={`${item.id}-${index}`}
-  //         product={item}
-  //         cardIndex={index}
-  //       />
-  //     ));
-  // };
 
   return (
     <div className={styles.wrapper}>
+      <Breadcrumbs />
       <h3 className={styles.title}>Скидки и акции</h3>
       <div className={styles.product_container}>
         <div className={styles.product_cards}>

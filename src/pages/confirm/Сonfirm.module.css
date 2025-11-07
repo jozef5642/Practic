@@ -1,5 +1,5 @@
 .wrapper {
-    width: 1400px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 50px 0;
     display: flex;
@@ -55,3 +55,17 @@
 .form_input:hover {
     background: #E4E2DF;
 }
+
+
+
+
+@media (max-width: 400px) {
+    .logo {
+        margin-bottom: 44.5px;
+    }
+    .form {
+        width: 370px;
+    }
+}
+
+

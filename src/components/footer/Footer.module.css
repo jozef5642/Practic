@@ -157,7 +157,15 @@
     }
 }
 @media (max-width: 400px) {
-    
+    .footer_content {
+        flex-wrap: wrap;
+    }
+    .section_clothes {
+        margin-bottom: 20px;
+    }
+    .links {
+        gap: 10px;
+    }
 }
 
 

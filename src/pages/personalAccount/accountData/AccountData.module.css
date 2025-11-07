@@ -125,7 +125,23 @@
     }
 }
 
-
+@media (max-width: 400px) {
+    .account_container {
+        font-size: 26px;
+    }
+    .header h3 {
+        font-size: 20px;
+    }
+    .header button {
+        font-size: 14px;
+    }
+    .photo_actions p {
+        font-size: 12px;
+    }
+    .name_fields {
+        flex-direction: column;
+    }
+}
 
 
 

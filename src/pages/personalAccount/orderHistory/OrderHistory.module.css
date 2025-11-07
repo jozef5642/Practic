@@ -62,14 +62,24 @@
 
 
 @media (max-width: 768px) {
-    .content_container {
-        
-    }
     .content {
         min-width: auto;
     }
 }
-
+@media (max-width: 400px) {
+    .content {
+        min-width: 372px;
+    }
+    .order_date h3 {
+        font-size: 16px;
+    }
+    .order_date p {
+        font-size: 12px;
+    }
+    .order p {
+        font-size: 14px;
+    }
+}
 
 
 

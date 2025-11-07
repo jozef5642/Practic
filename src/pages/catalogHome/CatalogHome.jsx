@@ -2,6 +2,7 @@ import styles from "./CatalogHome.module.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { products } from "./productsData";
+import { Breadcrumbs } from "../../components/breadcrumbs/Breadcrumbs";
 
 export const CatalogHome = () => {
   const [overlayOpen, setOverlayOpen] = useState(null);
@@ -75,6 +76,7 @@ export const CatalogHome = () => {
 
   return (
     <div className={styles.wrapper}>
+      <Breadcrumbs />
       <h3 className={styles.title}>Для дома</h3>
       <div className={styles.content_container}>
         <div className={styles.modal_links}>

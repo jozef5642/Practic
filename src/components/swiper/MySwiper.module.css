@@ -36,39 +36,6 @@ SwiperSlide {
 
 
 
-
-/* .swiper_container {
-  position: relative;
-} */
-/* .progress_bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 10px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.37);
-  border-radius: 2px;
-  overflow: hidden;
-  z-index: 1;
-}
-.progress_fill {
-  width: 0%;
-  height: 100%;
-  background: white;
-  animation: fill 10s linear forwards;
-  z-index: 2;
-} */
-/* @keyframes fill {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-} */
-
-
-
 @media (max-width: 768px) {
   .wrapper {
     flex-direction: column;
@@ -79,8 +46,16 @@ SwiperSlide {
     height: auto;
     max-width: none;
   }
+  .slide_title_left, .slide_title_right {
+    font-size: 46px;
+  }
+  
 }
-
+@media (max-width: 400px) {
+  .slide_title_left, .slide_title_right {
+    font-size: 34px;
+  }
+}
 
 
 

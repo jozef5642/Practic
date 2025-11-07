@@ -1,5 +1,5 @@
 .wrapper {
-    width: 1400px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 50px 0;
     display: flex;
@@ -95,6 +95,18 @@
 
 
 
+
+
+
+@media (max-width: 400px) {
+    .form {
+        width: 370px;
+    }
+    .form_user {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
 
 
 

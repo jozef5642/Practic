@@ -70,7 +70,28 @@
     }
 }
 
-
+@media (max-width: 400px) {
+    .wrapper {
+        text-align: center;
+    }
+    .appeal_title p {
+        font-size: 14px;
+    }
+    .appeal_title h3 {
+        font-size: 26px;
+    }
+    .appeal_card {
+        padding: 20px 24px;
+    }
+    .appeal_card p {
+        font-size: 14px;
+        line-height: 140%;
+    }
+    .bottom_p {
+        font-size: 14px;
+        font-weight: 500;
+    }
+}
 
 
 

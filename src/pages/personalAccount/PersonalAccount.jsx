@@ -4,10 +4,12 @@ import { AccountData } from "./accountData/AccountData";
 import { MyOrders } from "./myOrders/MyOrders";
 import { OrderHistory } from "./orderHistory/OrderHistory";
 import { Notifications } from "./notifications/Notifications";
+import { Breadcrumbs } from "../../components/breadcrumbs/Breadcrumbs";
 
 export const PersonalAccount = () => {
   return (
     <div className={styles.wrapper}>
+      <Breadcrumbs />
       <Tabs.Root className={styles.tabs_root} defaultValue="account">
 
         <Tabs.List className={styles.account_navigation}>

@@ -26,8 +26,7 @@
     border-radius: 20px;
     padding: 10px;
     background: #fff;
-    width: 323px;
-    min-height: 457px;
+    max-width: 323px;
     position: relative;
     z-index: 1;
     transition: z-index 0.3s ease, box-shadow 0.3s ease;
@@ -86,6 +85,7 @@
     font-size: 16px;
     font-weight: bold;
     color: #9B1E1C;
+    margin-bottom: 10px;
 }
 
 .card_discount {
@@ -186,20 +186,55 @@
 
 
 
+@media (max-width: 768px) {
+    .wrapper {
+        padding: 0 16.5px;
+    }
+    .title {
+        font-size: 32px;
+    }
+    .card_name h3 {
+        font-size: 14px;
+    }
+    .card_name p {
+        font-size: 14px;
+    }
+    .product_cards {
+        gap: 12px;
+    }
+    .product_card {
+        max-width: 229px;
+    }
+    .card_hidden {
+        display: none;
+    }
+    
+}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+@media (max-width: 400px) {
+    .wrapper {
+        padding: 0 14px;
+    }
+    .title {
+        font-size: 26px;
+    }
+    .card_name h3 {
+        font-size: 14px;
+    }
+    .card_name p {
+        font-size: 14px;
+    }
+    .product_cards {
+        gap: 10px;
+    }
+    .product_card {
+        max-width: 181px;
+    }
+    .card_hidden {
+        display: none;
+    }
+}
 
 
 

@@ -2,11 +2,37 @@ import { Link } from "react-router-dom";
 import styles from "./Header.module.css";
 import { useState } from "react";
 import { Modal } from "./modal/Modal";
+import { products } from "../../pages/discounts/productsData";
 
 export const Header = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isSearchVisible, setIsSearchVisible] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const handleInputChange = (e) => {
+    const term = e.target.value;
+    setSearchTerm(term);
+    if (term.length > 0) {
+      const filtered = products.filter((p) =>
+        p.name.toLowerCase().includes(term.toLowerCase())
+      );
+      setSearchResults(filtered);
+    } else {
+      setSearchResults([]);
+    }
+  };
+  const handleResultClick = (id) => {
+    window.location.href = `/product/${id}`;
+    setSearchResults([]);
+    setSearchTerm("");
+  };
+  const handleSearch = () => {
+  if (searchTerm.trim().length > 0) {
+    window.location.href = `/search?query=${encodeURIComponent(searchTerm)}`;
+    setSearchResults([]);
+  }
+};
 
   const catalogClick = () => {
     setIsModalOpen(true);
@@ -14,16 +40,14 @@ export const Header = () => {
   const closeModal = () => {
     setIsModalOpen(false);
   };
-  const toggleSearch = () => setIsSearchVisible(!isSearchVisible);
+
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
-
-
 
   const scroll = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
       const headerHeight = 100;
-      const elementPosition = element.getBoundingClientRect().top;
+      const elementPosition = el.getBoundingClientRect().top;
       const offsetPosition =
         elementPosition + window.pageYOffset - headerHeight;
       window.scrollTo({
@@ -120,17 +144,36 @@ export const Header = () => {
         </Link>
         <div className={styles.search}>
           <div className={styles.search_container}>
-            {isSearchVisible && (<input
+            <input
               type="text"
               placeholder="Поиск по сайту"
               className={styles.search_input}
               name="search"
-            />)}
+              value={searchTerm}
+              onChange={handleInputChange}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleSearch();
+              }}
+            />
             <img
               src="/Loupe.svg"
               alt="Иконка поиска"
               className={styles.search_img}
+              onClick={handleSearch}
             />
+            {searchResults.length > 0 && (
+              <div className={styles.search_dropdown}>
+                {searchResults.map((result) => (
+                  <div
+                    key={result.id}
+                    className={styles.search_result_item}
+                    onClick={() => handleResultClick(result.id)}
+                  >
+                    {result.name}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
           <Link to="/log_in">
             <img src="/User Icon.svg" alt="" className={styles.user_img} />
@@ -139,6 +182,7 @@ export const Header = () => {
             <img src="/Bag Icon.svg" alt="" className={styles.bag_img} />
           </Link>
         </div>
+
         <div className={styles.dropdown_menu}>
           <button
             className={styles.dropdown_button}
@@ -171,5 +215,7 @@ export const Header = () => {
     </div>
   );
 };
+
+
 
 

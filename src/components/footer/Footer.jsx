@@ -141,7 +141,7 @@ export const Footer = () => {
             <p>© 2025 Центр Ткани. Все права защищены.</p>
           </div>
           <div className={styles.links_container}>
-            <img src="/footer-img.jpg" alt="Оценка" />
+            <img className={styles.links_img} src="/footer-img.jpg" alt="Оценка" />
             <div className={styles.links}>
               <p>Подпишитесь на нас в соцсетях</p>
               <a href=""><img src="/insta.svg" alt="insta" /></a>

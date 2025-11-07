@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "./AboutUs.module.css";
+import { Breadcrumbs } from "../../components/breadcrumbs/Breadcrumbs";
 
 export const AboutUs = () => {
   const [overlayOpen, setOverlayOpen] = useState(null);
@@ -42,6 +43,7 @@ export const AboutUs = () => {
 
   return (
     <div className={styles.wrapper}>
+      <Breadcrumbs />
       <section id="about" className={styles.section_about}>
         <div className={styles.title_text}>
           <p>Давайте знакомиться!</p>

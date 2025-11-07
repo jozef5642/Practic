@@ -1,6 +1,7 @@
 import styles from "./OurWorks.module.css";
 import { useState } from "react";
 import { products } from "./productsData";
+import { Breadcrumbs } from "../../components/breadcrumbs/Breadcrumbs";
 
 export const OurWorks = () => {
   const itemsPerPage = 6;
@@ -37,6 +38,7 @@ export const OurWorks = () => {
 
   return (
     <div className={styles.wrapper}>
+      <Breadcrumbs />
       <h3 className={styles.title}>Работы из наших тканей</h3>
       <div className={styles.content_container}>
         <div className={styles.product_cards}>
